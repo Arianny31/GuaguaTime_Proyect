@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GuaguaTime RD</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="oscuro">
+  <header class="menuP">
+    <div>
+      <img src="assets/Logo.png" alt="Logo GuaguaTime RD" />
+      <span class="nombre"><span class="guagua-color">Guagua</span>Time RD</span>
+    </div>
+    <div class="navegacion">
+      <div class="theme-toggle" role="group" aria-label="Tema">
+        <input type="radio" name="tema" id="claro" />
+        <label for="claro" title="Modo claro" aria-label="Modo claro">🌞</label>
+        <input type="radio" name="tema" id="oscuro" />
+        <label for="oscuro" title="Modo oscuro" aria-label="Modo oscuro">🌑</label>
+      </div>
+
+      <!-- Selector de idioma que espera logica.js -->
+      <select id="language-selector" aria-label="Idioma">
+        <option value="es" selected>ES</option>
+        <option value="en">EN</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="form-container">
+    <form class="form-grid-layout" id="route-form">
+      <div>
+        <h3 id="where-title">¿A dónde vas?</h3>
+        <select id="select-destino"></select>
+      </div>
+      <div>
+        <h3 id="location-title">Ubicación actual</h3>
+  <select id="select-origen"></select>
+      </div>
+
+       <!-- Mapa esquemático -->
+    <section class="mapa-section">
+      <h3 id="mapa">Ruta Esquemática de Santo Domingo</h3>
+      <p class="map-hint">Haz clic en un círculo para seleccionar el <strong>Destino</strong>.</p>
+      <svg id="ruta-mapa" viewBox="0 0 800 460" role="img" aria-label="Mapa esquemático">
+        <g id="map-edges"></g>
+        <g id="map-nodes"></g>
+        <g id="map-labels"></g>
+      </svg>
+      
+    </section>
+
+
+      <div class="full-width">
+        <h3 id="transport-title">Tipo de transporte público</h3>
+        <div class="transporte">
+          <input type="checkbox" id="Guagua" name="Guagua" checked>
+          <label for="Guagua" id="guagua-label">Guagua</label>
+          <input type="checkbox" id="carrito" name="carrito">
+          <label for="carrito" id="carrito-label">Carrito</label>
+          <input type="checkbox" id="motoconcho" name="motoconcho">
+          <label for="motoconcho" id="motoconcho-label">Motoconcho</label>
+          <input type="checkbox" id="uber" name="uber">
+          <label for="uber" id="uber-label">Uber</label>
+        </div>
+      </div>
+
+      <div class="full-width">
+        <h3 id="difficulty-title">Dificultad en el camino</h3>
+        <div class="efectos">
+          <input type="checkbox" id="lluvia" name="lluvia">
+          <label for="lluvia" id="lluvia-label">Lluvia</label>
+          <input type="checkbox" id="paro" name="paro">
+          <label for="paro" id="paro-label">Paro vehicular</label>
+          <input type="checkbox" id="horaPico" name="horaPico">
+          <label for="horaPico" id="horaPico-label">Hora Pico</label>
+        </div>
+      </div>
+
+      <div class="full-width">
+        <button type="submit" id="search-button">Buscar rutas</button>
+      </div>
+      <div class="full-width">
+        <button type="button" id="save-route">Guardar ruta</button>
+      </div>
+    </form>
+
+    <!-- Rutas guardadas -->
+    <section style="margin-top:24px">
+      <h3 id="saved-routes-title">Rutas Guardadas</h3>
+      <div id="saved-routes-list"></div>
+      <div class="routes-actions">
+        <button id="clear-all-routes" class="danger-button">Eliminar Todas las Rutas</button>
+        <button id="export-all-routes">Exportar Todas las Rutas</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p id="footer-text">© 2025 GuaguaTime RD. Todos los derechos reservados.</p>
+    <ul>
+      <li>Gabriel Carela - 100619254</li>
+      <li>Arianny Rossis - 100656669</li>
+      <li>Maria Soriano - 100564584</li>
+      <li>Randy Garcia - 100533464</li>
+    </ul>
+  </footer>
+
+  <!-- scripts -->
+  <script src="logica2.js" defer></script>
+</body>
+</html>
